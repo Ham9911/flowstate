@@ -1,0 +1,202 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* ---------- Dark (default) ---------- */
+  :root {
+    --font-sans: system-ui, sans-serif;
+    --font-display: Georgia, serif;
+
+    --ink-950: 7 7 8;
+    --ink-900: 11 11 13;
+    --ink-800: 17 17 20;
+    --ink-700: 23 23 28;
+    --ink-600: 31 31 38;
+    --ink-500: 42 42 51;
+
+    --bone: 244 242 238;
+    --edge: 255 255 255;
+
+    --acid: 204 255 51;
+    --acid-hover: 184 234 31;
+    --accent: 204 255 51;
+    --on-acid: 9 9 11;
+    --violet: 139 92 246;
+
+    /* effect strengths that need to differ per theme */
+    --grid: 0.045;
+    --noise: 0.035;
+    --spot: 0.1;
+    --glow-violet: 0.25;
+    --glow-acid: 0.15;
+    --stroke: 0.16;
+    --float-shadow: 0 40px 120px -20px rgb(0 0 0 / 0.8);
+
+    color-scheme: dark;
+  }
+
+  /* ---------- Light ---------- */
+  .light {
+    --ink-950: 247 246 243;
+    --ink-900: 255 255 255;
+    --ink-800: 241 240 236;
+    --ink-700: 232 230 224;
+    --ink-600: 220 218 211;
+    --ink-500: 202 200 192;
+
+    --bone: 22 22 26;
+    --edge: 18 18 24;
+
+    --acid: 132 204 22;
+    --acid-hover: 111 173 17;
+    --accent: 62 96 8;
+    --on-acid: 9 9 11;
+    --violet: 109 62 214;
+
+    --grid: 0.06;
+    --noise: 0.05;
+    --spot: 0.16;
+    --glow-violet: 0.16;
+    --glow-acid: 0.22;
+    --stroke: 0.22;
+    --float-shadow: 0 30px 80px -24px rgb(20 20 30 / 0.18);
+
+    color-scheme: light;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Lenis smooth-scroll requirements */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  body {
+    @apply bg-ink-950 text-bone font-sans antialiased;
+    overflow-x: hidden;
+    transition: background-color 0.45s ease, color 0.45s ease;
+  }
+
+  ::selection {
+    @apply bg-acid text-onacid;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-ink-950;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-ink-600 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-ink-500;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1400px] px-6 md:px-10 lg:px-16;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.22em] text-bone/45;
+  }
+
+  .hairline {
+    @apply border-t border-edge/[0.08];
+  }
+
+  .glass {
+    @apply border border-edge/[0.08] bg-edge/[0.02] backdrop-blur-xl;
+  }
+
+  .light .glass {
+    @apply border-edge/[0.1] bg-ink-900/70;
+  }
+
+  .grid-bg {
+    background-image: linear-gradient(
+        to right,
+        rgb(var(--edge) / var(--grid)) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        rgb(var(--edge) / var(--grid)) 1px,
+        transparent 1px
+      );
+    background-size: 72px 72px;
+  }
+
+  .shadow-float {
+    box-shadow: var(--float-shadow);
+  }
+
+  .orb-violet {
+    background: rgb(var(--violet) / var(--glow-violet));
+  }
+
+  .orb-acid {
+    background: rgb(var(--acid) / var(--glow-acid));
+  }
+
+  .noise::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: var(--noise);
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-br from-bone via-bone to-bone/40 bg-clip-text text-transparent;
+  }
+}
+
+@layer utilities {
+  .mask-fade-x {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 12%,
+      black 88%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 12%,
+      black 88%,
+      transparent
+    );
+  }
+
+  .perspective {
+    perspective: 1400px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
